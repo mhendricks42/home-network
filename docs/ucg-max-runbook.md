@@ -169,6 +169,7 @@ Create reusable address/port objects using the UI's supported groups:
 | `IOT_GW_PORTS` | UDP 67, 5353 (Z20 and Z29, used with Match Opposite) |
 | `CAM_GW_PORTS` | UDP 67 (Z21 and Z35, used with Match Opposite) |
 | `ZIGBEE_COORD` | `10.0.40.30` (SONOFF Dongle-M; Z34, Z35) |
+| `PRINTER` | `10.0.50.152` (household printer, IoT-Local, DHCP reservation; Z36) |
 
 ## 4. Adopt devices and apply port profiles
 
@@ -229,7 +230,7 @@ from that table; don't keep a second copy here.
    custom zone should show Block All to the other internal zones and Allow All
    to External and Gateway. If any cell differs, **stop** and update §9.4
    before continuing.
-4. Create the address/port objects from section 3, then Z1–Z22 and Z25–Z35 in ID order.
+4. Create the address/port objects from section 3, then Z1–Z22 and Z25–Z36 in ID order.
    Z34/Z35 need the Dongle-M's reservation (`10.0.40.30`) first; check Z34's hit
    counter after a day (the dongle's blocked phone-home attempts, if any).
    Create Z13, Z23 and Z24 **disabled**; Z13 is enabled one lease time after

@@ -235,7 +235,7 @@ Within one network, Wi-Fi client isolation (Guest SSID, Mead-Hall) and the mDNS 
 | **Servers** | ✗ | ✗ | — | Server only | Server only: 554/80/443 | ✗ | Server only | ✗ | ✓ | ✓ |
 | **IoT-Local** | ✗ | ✗ | DNS, NTP | — | ✗ | ✗ | ✗ | ✗ | DHCP, mDNS only | **✗ (logged)** |
 | **Cameras** | ✗ | ✗ | NTP | ✗ | — | ✗ | ✗ | ✗ | DHCP only | **✗ (logged)** |
-| **Work** | ✗ | ✗ | DNS, NTP | ✗ | ✗ | — | ✗ | ✗ | No UI/SSH/DNS | ✓ except ISP LAN |
+| **Work** | ✗ | ✗ | DNS, NTP | Printer only: TCP 631, 9100 | ✗ | — | ✗ | ✗ | No UI/SSH/DNS | ✓ except ISP LAN |
 | **IoT-Cloud** | ✗ | ✗ | DNS, NTP; 443 server (Caddy) | ✗ | ✗ | ✗ | — | ✗ | DHCP, mDNS only | ✓ except DNS bypass and ISP LAN |
 | **Guest** (Hotspot) | Return only | ✗ | DNS, NTP | ✗ | ✗ | ✗ | ✗ | — | Built-in DHCP/DNS | ✓ after the portal click; no DNS bypass; no ISP LAN |
 
@@ -243,7 +243,7 @@ Within one network, Wi-Fi client isolation (Guest SSID, Mead-Hall) and the mDNS 
 
 ### 9.4 Final policy set
 
-33 baseline policies (Z1–Z22 and Z25–Z35). `DNS_NODES` (the server and Pi) also serve NTP. "NOT" means UniFi's *Match Opposite* option on that field. Set **IP version: Both** on policies with no IPv4 address object, so they cover IPv6 as well.
+34 baseline policies (Z1–Z22 and Z25–Z36). `DNS_NODES` (the server and Pi) also serve NTP. "NOT" means UniFi's *Match Opposite* option on that field. Set **IP version: Both** on policies with no IPv4 address object, so they cover IPv6 as well.
 
 | ID | Source zone (match) | Destination zone (match) | Protocol / ports | Action | Replaces | Reasoning |
 |---|---|---|---|---|---|---|
@@ -280,6 +280,7 @@ Within one network, Wi-Fi client isolation (Guest SSID, Mead-Hall) and the mDNS 
 | Z33 | IoT-Cloud | Servers: `SERVER` | TCP 443 | Allow | New | Streaming boxes reach Jellyfin (and other services) only through Caddy, with each app's login; nothing on the NAS is opened directly. |
 | Z34 | Servers: `ZIGBEE_COORD` | External | Any | Block + log | New (D-N16) | The Zigbee coordinator needs no internet: no phone-home, no remote firmware. Disable briefly only if a firmware update must download directly (otherwise upload the file in its web UI). IP version Both. |
 | Z35 | Servers: `ZIGBEE_COORD` | Gateway | TCP/UDP, ports NOT 67 | Block | New (D-N16) | DHCP only, like Z21: no gateway UI, SSH or DNS from a vendor ESP32. |
+| Z36 | Work | IoT-Local: `PRINTER` | TCP 631, 9100 | Allow | New | Work laptops print (IPP and raw) to the household printer and reach nothing else in IoT-Local; the printer can't start connections back. No mDNS proxy for Work: add the printer by IP. Employer VPNs that tunnel all traffic block local printing regardless (needs the VPN off or *local LAN access*). |
 
 **Conditional (create disabled; enable when needed):**
 
